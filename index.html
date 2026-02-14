@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Galaxy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <span class="car">CAR</span>
+    <span class="galaxy">GALAXY</span>
+  </div>
+
+  <p class="tagline">Explore the Universe of Cars</p>
+
+  <div class="search-box">
+  <input type="text" id="searchInput" placeholder="Search car brand (BMW, Audi, Tesla...)">
+  <button id="searchBtn">Search</button>
+</div>
+
+</header>
+
+<!-- HOME PAGE CAROUSEL -->
+<!-- HOMEPAGE HORIZONTAL CAROUSEL -->
+<section class="home-carousel">
+  <div class="carousel-track" id="carouselTrack">
+    <img src="https://i.cdn.newsbytesapp.com/images/l53220230714120321.jpeg" alt="BMW X5">
+    <img src="https://cdni.autocarindia.com/ExtraImages/20240625015215_Audi_RS_Q8_performance_front.jpg" alt="Audi Q8">
+    <img src="https://hips.hearstapps.com/mtg-prod/684c34d47a24a0000852bbce/2026teslamodels17.jpg" alt="Tesla Model S">
+    <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/136217/x7-exterior-right-front-three-quarter-7.jpeg?isig=0&q=80" alt="BMW X7">
+    <img src="https://mediaservice.audi.com/media/fast/v3_xWTXWhbdRjG__66ri45SXpSkzbpsWfmnJMVJFuapF9odClDNlixdLaCc4R_05M0bb5MTmpGBYcgDgSvnGMgzAvd0E6ooOKYA2HCoMOCeqGIQr0Rhe7G-bE5GJ7Ce_FePM_DC-_vuXJbdLebgpNTV-7039378HPbCNFpCNG1IbqddnOh_pAQYgZPuSpL9qHlhl3qN-VYwu44CbnaOJRKpkYTubHj5Wo9kZsbnegkMivJhKxUAqLHNYouIXrOCNH93m6M8Pe1m5WGbMrqwabdatRrrfKqrQ4X0-nJUTtjp2Q6XVxML8hCanKsUBxZmBizx0bt5EQyXZwcn5BBN2JTdLnp4pFaqVAoNus1J51ZtFsrTr3RqYi9GZmqpktiz-5ZxPp59DfCJwhvEP6MyGNEniR6gOjbRD8k-gXaBfQE-jr6NfQt9G-JufM3hsA4grGEcQfrAfEjxG3EYZS38F3C_xGBCKE2A2sM3kJbRnsR7SxaC_0JzFcxt7DuIg6iXifYR2id8DjRIlof2jDaUUwwf8IKYT2P9QnxBJ5uPB-gHEB5Cp-DP4M6jfoKwRrBDsGbhP4kUiNyi8hfRHcw9mHcw_RixjDzmBcxN7FG8E7h_QflU4LPEL6E7yq-z_HdR30a9RSqRL2BukXwcYKjBJ8lOEewTehNIjfRZtFuMPQLQ_cZeoC-B11Ft4jdxngHw8H4EnMe818sFSuCNYN1GWsb5X185_H9QeBdeufo_ZnoGsYkAy2i11BUAj_SVyd0itAy4TcIf0X_KgPLDLyOdRKrhvUS1gWsTZc9RA-iw75tPMfwzOJp4LmHV-I9jfcqig9lHWUDn8TnvuN7_D78-_GfIZAj8BqBi_QO03uYyDmivzL4AtrHaN8xdB19HH0evU7sP4wYqquZJXIaTcH4BuN3lC6UQfwG_h0CO6jdqGdRzxNeI_w14R9c_M7ZtdWyi13VrjnZ6fp0Ln-03m7Z-SlZWGlUpGO34i-XF52l7MhkKhlfssulJSc7kskk47LSWJLZoqy07HhBVu2mzJ5w3E7lc_lUPpl0BTW3Y07ZLUV2pt4q727Hd-3xlmPbzXKtJGulip0dScartiMXpSNX7WbLVWVTfV25-Zn_AbD4SI3LAwAA?wid=1920" alt="Audi A6">
+  </div>
+
+  <!-- Navigation Buttons -->
+  <button class="carousel-btn prev" onclick="moveCarousel(-1)">&#10094;</button>
+  <button class="carousel-btn next" onclick="moveCarousel(1)">&#10095;</button>
+</section>
+
+
+<!-- AVAILABLE CARS SECTION -->
+<section class="cars-section">
+  <h2 class="section-title">Available Cars for Test Drive</h2>
+  <div class="cars-container" id="availableCars">
+
+    <div class="car-test" data-car="BMW X5">
+      <img src="https://i.cdn.newsbytesapp.com/images/l53220230714120321.jpeg" alt="BMW X5">
+      <h3>BMW X5</h3>
+    </div>
+
+    <div class="car-test" data-car="BMW X7">
+      <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/136217/x7-exterior-right-front-three-quarter-7.jpeg?isig=0&q=80" alt="BMW X7">
+      <h3>BMW X7</h3>
+    </div>
+
+    <div class="car-test" data-car="Audi Q8">
+      <img src="https://cdn.motor1.com/images/mgl/mrY7q/s1/audi-q8-tfsi-e-quattro-2020.jpg" alt="Audi Q8">
+      <h3>Audi Q8</h3>
+    </div>
+
+    <div class="car-test" data-car="Audi A6">
+      <img src="https://www.carblogindia.com/wp-content/uploads/2019/08/2019-Audi-A6.jpg" alt="Audi A6">
+      <h3>Audi A6</h3>
+    </div>
+
+    <div class="car-test" data-car="Tesla Model S">
+      <img src="https://hips.hearstapps.com/mtg-prod/684c34d47a24a0000852bbce/2026teslamodels17.jpg" alt="Tesla Model S">
+      <h3>Tesla Model S</h3>
+    </div>
+
+    <div class="car-test" data-car="Tesla Model 3">
+      <img src="https://media.drivingelectric.com/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1698686429/drivingelectric/2023-10/Tesla%20Model%203%20facelift%201_awovfc.jpg" alt="Tesla Model 3">
+      <h3>Tesla Model 3</h3>
+    </div>
+
+    <div class="car-test" data-car="Mercedes G-Class">
+      <img src="https://hips.hearstapps.com/hmg-prod/images/2025-mercedes-benz-g550-174-67d300d314cb6.jpg?crop=0.694xw:0.587xh;0.131xw,0.236xh&resize=2048:*" alt="Mercedes G-Class">
+      <h3>Mercedes G-Class</h3>
+    </div>
+
+    <div class="car-test" data-car="Mercedes C-Class">
+      <img src="https://i.cdn.newsbytesapp.com/images/l14420220511134332.jpeg" alt="Mercedes C-Class">
+      <h3>Mercedes C-Class</h3>
+    </div>
+
+    <div class="car-test" data-car="Porsche 911">
+      <img src="https://www.topgear.com/sites/default/files/cars-car/image/2024/02/pcgb20_0589_fine.jpg" alt="Porsche 911">
+      <h3>Porsche 911</h3>
+    </div>
+
+    <div class="car-test" data-car="Lamborghini Huracan">
+      <img src="https://www.thedrive.com/wp-content/uploads/images-by-url-td/content/2021/09/IMG_2919-1.jpg?quality=85" alt="Lamborghini Huracan">
+      <h3>Lamborghini Huracan</h3>
+    </div>
+
+  </div>
+</section>
+<!-- CAR BRAND LOGOS SECTION -->
+<section class="brand-logos">
+  <h2 class="section-title">Popular Car Brands</h2>
+  <div class="logos-container">
+
+    <a href="https://www.bmw.com" target="_blank" class="brand-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png" alt="BMW">
+    </a>
+
+    <a href="https://www.audi.com" target="_blank" class="brand-logo">
+      <img src="https://toppng.com/uploads/preview/audi-car-logo-11530962094iugeww1llh.png" alt="Audi">
+    </a>
+
+    <a href="https://www.tesla.com" target="_blank" class="brand-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Tesla_logo.png/500px-Tesla_logo.png" alt="Tesla">
+    </a>
+
+    <a href="https://www.mercedes-benz.com" target="_blank" class="brand-logo">
+      <img src="https://s3-alpha.figma.com/hub/file/1549348164/a235fd4b-8505-4bfd-a4f6-5ecde9174bda-cover.png" alt="Mercedes">
+    </a>
+
+    <a href="https://www.porsche.com" target="_blank" class="brand-logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Newporschecrest.jpg" alt="Porsche">
+    </a>
+
+    <a href="https://www.lamborghini.com" target="_blank" class="brand-logo">
+      <img src="https://brandpalettes.com/wp-content/uploads/2021/06/lamborghini-color-codes.svg" alt="Lamborghini">
+    </a>
+
+    <a href="https://www.ferrari.com" target="_blank" class="brand-logo">
+      <img src="https://toppng.com/uploads/preview/ferrari-emblem-vector-logo-11574255703ltog1b0e2l.png" alt="Ferrari">
+    </a>
+
+    <a href="https://www.jaguar.com" target="_blank" class="brand-logo">
+      <img src="https://images.seeklogo.com/logo-png/7/1/jaguar-logo-png_seeklogo-74765.png" alt="Jaguar">
+    </a>
+
+    <a href="https://www.landrover.com" target="_blank" class="brand-logo">
+      <img src="https://images.seeklogo.com/logo-png/20/1/land-rover-logo-png_seeklogo-201638.png" alt="Land Rover">
+    </a>
+
+    <a href="https://www.lexus.com" target="_blank" class="brand-logo">
+      <img src="https://toppng.com/uploads/preview/lexus-logos-11530960861vklocmemq0.png" alt="Lexus">
+    </a>
+
+  </div>
+</section>
+
+
+<!-- TEST DRIVE BOOKING BOX -->
+<section class="test-drive">
+  <h2>Book a Test Drive</h2>
+  <button id="testDriveBtn" class="test-drive-btn">Book Now</button>
+
+  <!-- Modal Form -->
+  <div id="testDriveModal" class="modal-overlay">
+    <div class="modal-box">
+      <span id="closeModal" class="close-btn">&times;</span>
+      <h3>Book Test Drive</h3>
+      <form id="testDriveForm">
+        <div class="input-group">
+          <input type="text" id="userName" placeholder="Your Name">
+          <span class="error-msg" id="nameError"></span>
+        </div>
+        <div class="input-group">
+          <input type="email" id="userEmail" placeholder="Your Email">
+          <span class="error-msg" id="emailError"></span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="preferredCar" placeholder="Preferred Car">
+          <span class="error-msg" id="carError"></span>
+        </div>
+        <div class="input-group">
+          <select id="preferredTime" class="border">
+            <option value="">Select a Time Slot</option>
+          </select>
+          <span class="error-msg" id="timeError"></span>
+        </div>
+        <button type="submit" class="test-drive-btn">Confirm</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<footer class="footer">
+  <p>© 2026 Car Galaxy</p>
+  <div class="follow-us">
+    <a href="#">Instagram</a>
+    <a href="#">Twitter</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const searchBtn = document.getElementById("searchBtn");
+  const searchInput = document.getElementById("searchInput");
+
+  searchBtn.addEventListener("click", () => {
+    const brand = searchInput.value.trim().toLowerCase();
+
+    if (!brand) {
+      alert("Please enter a car brand");
+      return;
+    }
+
+    window.location.href = "search.html?brand=" + encodeURIComponent(brand);
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      searchBtn.click();
+    }
+  });
+  function openDetails(carName) {
+  window.location.href = "details.html?car=" + encodeURIComponent(carName);
+}
+
+</script>
+
+</body>
+</html>

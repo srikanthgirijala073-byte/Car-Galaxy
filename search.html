@@ -1,0 +1,122 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Galaxy - Search Results</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo margin">
+    <span class="car">CAR</span>
+    <span class="galaxy">GALAXY</span>
+
+  </div>
+  <p class="tagline margin">Explore the Universe of Cars</p>
+    
+  </header>
+
+  <!-- BACK BUTTON -->
+  <div style="text-align:center; margin: 20px;">
+    <button onclick="history.back()" class="test-drive-btn">← Back to Home</button>
+  </div>
+
+  <!-- SEARCH RESULTS -->
+  <section class="cars-section">
+    <h2 class="section-title" id="brandTitle"></h2>
+    <div class="cars-container" id="brandCars">
+      <!-- JS inserts cars here -->
+    </div>
+  </section>
+
+  <script>
+    // Sample data: Brand -> Cars
+    // Sample data
+const carData = {
+  bmw: [
+    { name: "BMW X5"},
+    { name: "BMW X7"},
+    { name: "BMW M3"},
+    { name: "BMW i8"},
+    { name: "BMW Z4"}
+  ],
+  audi: [
+    { name: "Audi Q8" },
+    { name: "Audi A6" },
+    { name: "Audi A8" },
+    { name: "Audi RS7"},
+    { name: "Audi R8"}
+  ],
+  tesla: [
+    { name: "Tesla Model S"},
+    { name: "Tesla Model 3"},
+    { name: "Tesla Model X"},
+    { name: "Tesla Model Y"},
+    { name: "Tesla Roadster"}
+  ],
+  mercedes: [
+  { name: "Mercedes C-Class"},
+  { name: "Mercedes E-Class"},
+  { name: "Mercedes G-Class"},
+  { name: "Mercedes S-Class"},
+  { name: "Mercedes AMG GT"}
+],
+
+porsche: [
+  { name: "Porsche 911"},
+  { name: "Porsche Cayman"},
+  { name: "Porsche Panamera"},
+  { name: "Porsche Macan"},
+  { name: "Porsche Taycan"}
+]
+
+};
+
+
+// Get brand from URL
+const params = new URLSearchParams(window.location.search);
+const brand = params.get("brand")?.toLowerCase();
+
+const brandTitle = document.getElementById("brandTitle");
+const brandCars = document.getElementById("brandCars");
+
+// 1️⃣ CREATE CAR CARDS
+if (brand && carData[brand]) {
+  brandTitle.innerText = brand.toUpperCase() + " Cars";
+
+  carData[brand].forEach(car => {
+    const card = document.createElement("div");
+    card.className = "car-card";
+
+    card.innerHTML = `
+      <img src="${car.img}" alt="${car.name}">
+      <h3>${car.name}</h3>
+      <button class="test-drive-btn" data-car="${car.name}">
+        Details
+      </button>
+    `;
+
+    brandCars.appendChild(card);
+  });
+
+} else {
+  brandTitle.innerText = "No cars found";
+}
+
+// 2️⃣ ADD CLICK HANDLER (PUT IT HERE ⬇️⬇️⬇️)
+brandCars.addEventListener("click", (e) => {
+  if (e.target.classList.contains("test-drive-btn")) {
+    const carName = e.target.dataset.car;
+    window.location.href =
+      "details.html?car=" + encodeURIComponent(carName);
+  }
+});
+
+  </script>
+</body>
+</html>
